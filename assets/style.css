@@ -360,3 +360,19 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .formulaire .etat.ok { color: var(--sapin); }
 .formulaire .etat.erreur { color: var(--rouge); }
 @media (max-width: 600px) { .ecrire .deux { grid-template-columns: 1fr; } .ecrire .boite { padding: 24px 20px; } }
+
+/* Accueil redessiné : bandeau principal uni (comme les bandeaux des autres pages) */
+.hero { background: var(--caramel); color: #fff; }
+.hero h1 { color: #fff; }
+.hero .chapo { color: #fff; }
+.hero .abonnes { margin-top: 14px; font-weight: 700; color: #fff; }
+.hero .insta-lien { color: var(--chocolat); }
+.univers a { color: #fff; }
+.univers a .tag { color: var(--chocolat); }
+.univers .ph { border-radius: 24px; }
+@media (max-width: 600px) { .univers a { grid-template-columns: 1fr 96px; padding: 22px; gap: 12px; } .univers a h3 { font-size: 1.35rem !important; } }
+.hero .carte-10k, .hero .carte-10k h2 { color: var(--texte); }
+.hero .carte-10k .chiffre { color: var(--rouge); }
+@media (max-width: 600px) { .logo > span:last-child { font-size: 1.05rem; white-space: nowrap; } .logo small { display: none; } }
+@media (max-width: 600px) { header.site .wrap { gap: 12px; } .actions { gap: 6px; } .icone { width: 36px; height: 36px; font-size: .95rem; } .entete-section { flex-wrap: wrap; align-items: start; } .entete-section .btn { white-space: nowrap; } }
+.hero h1 { color: var(--chocolat); font-weight: 700; }
