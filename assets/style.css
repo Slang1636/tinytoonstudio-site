@@ -225,6 +225,9 @@ select { font: inherit; border: 2px solid var(--chocolat); border-radius: 99px; 
 .insta-reels { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; align-items: start; }
 .insta-reels .instagram-media { background: #fff !important; border: 0 !important; border-radius: 14px !important; margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: 540px; }
 .insta-reels blockquote.instagram-media > a { display: block; padding: 40px 16px; text-align: center; font-weight: 800; color: var(--chocolat); }
+/* Reels : en-tête Instagram (avatar + « View profile ») masqué par recadrage, 54 px */
+.insta-reels .reel { overflow: hidden; border-radius: 14px; background: #fff; min-width: 0; }
+.insta-reels .reel iframe.instagram-media { margin: -54px 0 0 !important; border-radius: 0 !important; }
 @media (max-width: 900px) { .insta-reels { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .insta-reels { grid-template-columns: repeat(2, 1fr); } }
 
