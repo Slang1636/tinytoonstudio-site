@@ -313,9 +313,16 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .ph.trio img.chien { height: 30%; margin: 0 -3%; position: relative; z-index: 1; }
 @media (max-width: 700px) { .grille.trois { grid-template-columns: 1fr; } }
 
-/* Hero de l'accueil : image 10K plein cadre */
-.hero .scene.photo { overflow: hidden; aspect-ratio: 1815 / 1806; }
-.hero .scene.photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* Bandeau principal de l'accueil : « 10K thank-yous! » */
+.fete { border-bottom: 3px solid var(--chocolat); }
+.fete .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; }
+.fete figure { margin: 0; border-radius: 32px; overflow: hidden; border: 3px solid var(--chocolat); box-shadow: 10px 10px 0 var(--chocolat); transform: rotate(-1.5deg); background: var(--chocolat); }
+.fete figure img { display: block; width: 100%; height: auto; }
+.fete h1 { font-size: clamp(2.2rem, 4.5vw, 3.4rem); margin: 14px 0 12px; }
+.fete p { font-size: 1.1rem; max-width: 40ch; }
+.fete .chiffre { color: var(--rouge); }
+.fete .boutons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 22px; }
+@media (max-width: 900px) { .fete .wrap { grid-template-columns: 1fr; gap: 32px; } .fete figure { max-width: 520px; margin: 0 auto; } }
 
 /* Bouton Instagram du hero (style perdu au commit 88cc1c4, rétabli) */
 .insta-lien { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; background: #fff; border: 3px solid var(--chocolat); border-radius: 99px; padding: 8px 8px 8px 10px; text-decoration: none; box-shadow: 0 4px 0 var(--chocolat); }
