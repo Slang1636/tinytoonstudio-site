@@ -296,11 +296,3 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .recap { position: static; }
   .galerie-tirages { columns: 2; }
 }
-
-/* Lien Instagram bien visible (accueil) */
-.insta-lien { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; background: #fff; border: 3px solid var(--chocolat); border-radius: 99px; padding: 8px 8px 8px 10px; text-decoration: none; box-shadow: 0 4px 0 var(--chocolat); }
-.insta-lien:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--chocolat); }
-.insta-logo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
-.insta-lien b { display: block; font-family: 'Fredoka'; font-size: 1.15rem; }
-.insta-lien small { display: block; color: var(--texte-doux); font-weight: 700; }
-.insta-suivre { background: var(--chocolat); color: var(--creme); border-radius: 99px; padding: 8px 18px; font-family: 'Fredoka'; font-weight: 600; }
