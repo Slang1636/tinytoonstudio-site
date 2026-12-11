@@ -376,3 +376,27 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 @media (max-width: 600px) { .logo > span:last-child { font-size: 1.05rem; white-space: nowrap; } .logo small { display: none; } }
 @media (max-width: 600px) { header.site .wrap { gap: 12px; } .actions { gap: 6px; } .icone { width: 36px; height: 36px; font-size: .95rem; } .entete-section { flex-wrap: wrap; align-items: start; } .entete-section .btn { white-space: nowrap; } }
 .hero h1 { color: var(--chocolat); font-weight: 700; }
+
+/* Menu « hamburger » : visible seulement quand le menu principal est caché (≤ 900 px) */
+.burger { display: none; width: 42px; height: 42px; border-radius: 12px; border: 2px solid var(--chocolat); background: var(--moutarde); padding: 0; cursor: pointer; flex: none; flex-direction: column; justify-content: center; align-items: center; gap: 4px; }
+.burger span { display: block; width: 20px; height: 3px; border-radius: 3px; background: var(--chocolat); transition: transform .2s, opacity .2s; }
+@media (max-width: 900px) {
+  .burger { display: flex; }
+  header.site .wrap { position: relative; }
+  header.site.menu-ouvert nav.principale { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; margin-top: 3px; background: var(--creme); border-bottom: 3px solid var(--chocolat); padding: 6px 24px 14px; box-shadow: 0 10px 20px rgba(43,29,22,.15); }
+  header.site.menu-ouvert nav.principale a { padding: 12px 4px; border-bottom: 1px solid var(--sable); font-size: 1.1rem; }
+  header.site.menu-ouvert nav.principale a.actif { color: var(--caramel); border-bottom-color: var(--sable); }
+  header.site.menu-ouvert .burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  header.site.menu-ouvert .burger span:nth-child(2) { opacity: 0; }
+  header.site.menu-ouvert .burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+}
+@media (max-width: 600px) { .burger { width: 36px; height: 36px; } }
+@media (max-width: 900px) { .intro-about { grid-template-columns: 1fr !important; gap: 28px !important; } }
+@media (max-width: 600px) {
+  .logo .pastille { width: 40px; height: 40px; }
+  .logo > span:last-child { font-size: .92rem; }
+  header.site .wrap { gap: 8px; }
+  .actions { gap: 4px; }
+  .icone { width: 34px; height: 34px; font-size: .9rem; }
+  .burger { width: 34px; height: 34px; }
+}
