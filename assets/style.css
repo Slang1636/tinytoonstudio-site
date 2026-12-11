@@ -289,6 +289,15 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .contact .boite { text-align: center; display: grid; justify-items: center; gap: 4px; }
 .contact .gros { font-size: 2.4rem; }
 .contact .btn { font-size: .95rem; word-break: break-all; }
+/* Images de Sausage (découpes de la planche de personnage) */
+.logo .pastille img { width: 112%; max-width: none; transform: translateY(12%); }
+.ph img.pose { width: 74%; filter: drop-shadow(0 10px 8px rgba(43,29,22,.25)); }
+.ph img.buste { width: 80%; align-self: end; filter: none; }
+.miniatures .ph img.buste, .miniatures .ph img.pose { width: 90%; }
+.hero .scene img.pose { width: 86%; }
+.page-titre img.pose { width: 220px; }
+.page-titre img.buste { width: 170px; align-self: flex-end; margin-bottom: -30px; }
+.famille .ph img.buste, .ph[style*="border-radius:50%"] img.buste { width: 86%; }
 @media (max-width: 900px) {
   .deux-col, .perso, .panier, .etapes { grid-template-columns: 1fr; }
   .ligne-panier { grid-template-columns: 70px 1fr auto; }

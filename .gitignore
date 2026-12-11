@@ -4,3 +4,4 @@ images/LISEZ-MOI.txt
 # Secrets (par précaution)
 *.env
 .porkbun.env
+assets/sausage/*.png
