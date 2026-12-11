@@ -401,3 +401,7 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .burger { width: 34px; height: 34px; }
 }
 .page-titre img.cadre { height: 190px; }
+button.puce { cursor: pointer; font: inherit; font-weight: 700; font-size: .9rem; color: var(--chocolat); }
+button.puce.on { color: var(--creme); }
+.vide-stl { background: #fff; border: 2px dashed var(--caramel); border-radius: 18px; padding: 28px; text-align: center; font-weight: 700; margin: 0; }
+.carte[hidden] { display: none; }

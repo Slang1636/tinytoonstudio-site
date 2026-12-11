@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>STL Files · Toonie tales Store by tinytoonstudio_</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=20261211za"></head>
+<title>STL Files · Toonie tales Store by tinytoonstudio_</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=20261211zb"></head>
 <body>
 <div class="coming-soon">🚧 Shop coming soon! Prices and cart are a preview only. Nothing can be purchased yet.</div>
 <div class="top-promo">🎄 Happy holidays to all our followers! Lots of love (and a few stolen cookies) from Sausage and the whole family 🐾</div>
@@ -16,17 +16,18 @@
   <img class="pose" src="assets/sausage/profil.webp" alt="" loading="lazy">
 </div></div>
 <div class="wrap catalogue">
-  <aside class="filtres">
-    <fieldset><legend>Character</legend><label><input type="checkbox" checked> Sausage</label><label><input type="checkbox"> Mom</label><label><input type="checkbox"> Dad</label><label><input type="checkbox"> The kid</label></fieldset>
+  <aside class="filtres" id="filtres-stl">
+    <fieldset><legend>Character</legend><label><input type="checkbox" name="perso" value="sausage"> Sausage</label><label><input type="checkbox" name="perso" value="mom"> Mom</label><label><input type="checkbox" name="perso" value="dad"> Dad</label><label><input type="checkbox" name="perso" value="kid"> The kid</label></fieldset>
   </aside>
   <div>
     <div class="barre">
-      <div class="puces"><span class="puce on">All (1)</span><span class="puce">New</span><span class="puce">Free</span></div>
-      <select><option>Sort: most printed</option></select>
+      <div class="puces" role="group" aria-label="Show"><button type="button" class="puce on" data-vue="all">All (<span id="nb-stl">1</span>)</button><button type="button" class="puce" data-vue="new">New</button><button type="button" class="puce" data-vue="free">Free</button></div>
+      <select id="tri-stl" aria-label="Sort"><option value="pop">Sort: most printed</option><option value="new">Sort: newest</option><option value="prix-asc">Sort: price, low to high</option><option value="prix-desc">Sort: price, high to low</option><option value="nom">Sort: name, A to Z</option></select>
     </div>
-    <div class="grille trois"><a class="carte" href="fiche-produit-stl.html"><div style="position:relative"><div class="ph "><img class="pose" src="assets/sausage/face.webp" alt="" loading="lazy"></div><span class="coeur">♡</span></div>
+    <div class="grille trois" id="grille-stl"><a class="carte" href="fiche-produit-stl.html" data-perso="sausage" data-new="0" data-free="0" data-prix="0" data-pop="1400" data-date="2026-11-01" data-nom="Sitting Sausage"><div style="position:relative"><div class="ph "><img class="pose" src="assets/sausage/face.webp" alt="" loading="lazy"></div><span class="coeur">♡</span></div>
 <div class="infos"><span><span class="tag stl">STL</span></span><h3>Sitting Sausage</h3><span class="meta">Pre-supported · 3.1 in</span>
 <div class="ligne"><span class="prix">$0.00</span><span class="btn btn-secondaire" style="padding:6px 14px;font-size:.9rem">Add</span></div></div></a></div>
+    <p class="vide-stl" id="vide-stl" hidden></p>
   </div>
 </div>
 <footer class="site"><div class="wrap">
@@ -42,4 +43,38 @@
   <div class="mentions"><span>© 2026 tinytoonstudio_ · All prices in Canadian dollars (CAD)</span><span><a href="legal-notice.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <a href="terms-of-sale.html">Terms of sale</a></span></div>
 </div></footer>
 <script src="assets/menu.js" defer></script>
+<script>
+(function () {
+  var grille = document.getElementById('grille-stl'), cartes = [].slice.call(grille.querySelectorAll('.carte'));
+  var cases = [].slice.call(document.querySelectorAll('#filtres-stl input[name=perso]'));
+  var puces = [].slice.call(document.querySelectorAll('.puces [data-vue]'));
+  var tri = document.getElementById('tri-stl'), vide = document.getElementById('vide-stl'), vue = 'all';
+  var noms = { sausage: 'Sausage', mom: 'Mom', dad: 'Dad', kid: 'The kid' };
+  document.getElementById('nb-stl').textContent = cartes.length;
+  function maj() {
+    var choisis = cases.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+    var n = 0;
+    cartes.forEach(function (c) {
+      var ok = (!choisis.length || choisis.indexOf(c.dataset.perso) > -1) && (vue === 'all' || c.dataset[vue] === '1');
+      c.hidden = !ok; if (ok) n++;
+    });
+    var t = tri.value;
+    cartes.slice().sort(function (a, b) {
+      if (t === 'new') return b.dataset.date.localeCompare(a.dataset.date);
+      if (t === 'prix-asc') return a.dataset.prix - b.dataset.prix;
+      if (t === 'prix-desc') return b.dataset.prix - a.dataset.prix;
+      if (t === 'nom') return a.dataset.nom.localeCompare(b.dataset.nom);
+      return b.dataset.pop - a.dataset.pop;
+    }).forEach(function (c) { grille.appendChild(c); });
+    var qui = choisis.map(function (v) { return noms[v]; }).join(', ');
+    var txt = vue === 'new' ? 'No new files yet' : vue === 'free' ? 'No free files yet' : 'No files yet';
+    vide.textContent = txt + (qui ? ' for ' + qui : '') + '. Stay tuned, Sausage is working on it! 🐾';
+    vide.hidden = n > 0;
+  }
+  cases.forEach(function (c) { c.addEventListener('change', maj); });
+  puces.forEach(function (p) { p.addEventListener('click', function () { vue = p.dataset.vue; puces.forEach(function (x) { x.classList.toggle('on', x === p); }); maj(); }); });
+  tri.addEventListener('change', maj);
+  maj();
+})();
+</script>
 </body></html>
