@@ -400,3 +400,4 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .icone { width: 34px; height: 34px; font-size: .9rem; }
   .burger { width: 34px; height: 34px; }
 }
+.page-titre img.cadre { height: 190px; }
