@@ -405,3 +405,6 @@ button.puce { cursor: pointer; font: inherit; font-weight: 700; font-size: .9rem
 button.puce.on { color: var(--creme); }
 .vide-stl { background: #fff; border: 2px dashed var(--caramel); border-radius: 18px; padding: 28px; text-align: center; font-weight: 700; margin: 0; }
 .carte[hidden] { display: none; }
+/* Badge « Proudly Canadian » de l'accueil */
+.tags-hero { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag.canada { background: #fff; color: var(--rouge); border: 2px solid var(--rouge); }
