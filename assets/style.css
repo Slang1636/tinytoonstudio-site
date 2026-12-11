@@ -305,3 +305,11 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
   .recap { position: static; }
   .galerie-tirages { columns: 2; }
 }
+
+/* Mom & Dad (planches de personnages) */
+.ph img.portrait { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: auto; max-width: none; height: 86%; filter: none; }
+.ph .mystere { font-family: 'Fredoka', sans-serif; font-weight: 700; font-size: clamp(3rem, 9vw, 6rem); color: rgba(255,255,255,.85); line-height: 1; }
+.ph.trio { display: flex; align-items: flex-end; justify-content: center; padding-top: 8%; }
+.ph.trio img { width: auto; height: 88%; filter: drop-shadow(0 8px 6px rgba(43,29,22,.25)); }
+.ph.trio img.chien { height: 30%; margin: 0 -3%; position: relative; z-index: 1; }
+@media (max-width: 700px) { .grille.trois { grid-template-columns: 1fr; } }
