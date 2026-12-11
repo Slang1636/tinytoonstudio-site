@@ -408,3 +408,5 @@ button.puce.on { color: var(--creme); }
 /* Badge « Proudly Canadian » de l'accueil */
 .tags-hero { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag.canada { background: #fff; color: var(--rouge); border: 2px solid var(--rouge); }
+.tag.canada { display: inline-flex; align-items: center; gap: 6px; }
+.tag.canada .erable { width: 17px; height: 17px; flex: none; }
