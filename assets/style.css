@@ -220,3 +220,10 @@ select { font: inherit; border: 2px solid var(--chocolat); border-radius: 99px; 
 
 /* Bandeau temporaire : boutique pas encore ouverte */
 .coming-soon { background: #2B2118; color: #FFF6E5; text-align: center; font-family: 'Nunito', sans-serif; font-weight: 800; font-size: .95rem; padding: 10px 16px; letter-spacing: .01em; }
+
+/* Reels Instagram (intégration officielle) */
+.insta-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: start; }
+.insta-reels .instagram-media { background: #fff !important; border: 0 !important; border-radius: 14px !important; margin: 0 !important; min-width: 0 !important; width: 100% !important; max-width: 540px; }
+.insta-reels blockquote.instagram-media > a { display: block; padding: 40px 16px; text-align: center; font-weight: 800; color: var(--chocolat); }
+@media (max-width: 900px) { .insta-reels { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .insta-reels { grid-template-columns: 1fr; } }
