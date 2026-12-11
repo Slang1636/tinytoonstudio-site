@@ -343,3 +343,4 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .tous figure img { display: block; width: 100%; height: auto; }
 .tous p { font-size: 1.1rem; max-width: 46ch; }
 @media (max-width: 900px) { .tous .wrap { grid-template-columns: 1fr; gap: 28px; } .tous figure { max-width: 460px; } }
+.achat .prix-gros small { font-size: .5em; font-weight: 600; color: var(--texte-doux); letter-spacing: .04em; }
