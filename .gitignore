@@ -1,0 +1,6 @@
+# Pages internes, non publiées
+charte-graphique.html
+images/LISEZ-MOI.txt
+# Secrets (par précaution)
+*.env
+.porkbun.env
