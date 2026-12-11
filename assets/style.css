@@ -347,3 +347,16 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 
 /* Bandeaux d'en-tête des pages : même hauteur que celui de The Family */
 .page-titre img, .page-titre img.pose, .page-titre img.buste { width: auto; height: 170px; max-width: 40%; object-fit: contain; align-self: flex-end; margin-bottom: -30px; flex: none; }
+
+/* Formulaire « Write to Liza » (About) */
+.ecrire { padding-top: 0; }
+.ecrire .boite { max-width: 720px; margin: 0 auto; background: #fff; border: 3px solid var(--chocolat); border-radius: 28px; box-shadow: 10px 10px 0 var(--chocolat); padding: 30px 34px; }
+.ecrire .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.formulaire textarea { font: inherit; font-weight: 600; padding: 11px 16px; border: 2px solid var(--chocolat); border-radius: 14px; background: #fff; width: 100%; resize: vertical; }
+.formulaire input:focus, .formulaire textarea:focus { outline: 3px solid var(--moutarde); outline-offset: 1px; }
+.formulaire .btn { justify-self: start; }
+.formulaire .piege { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.formulaire .etat { margin: 0; font-weight: 700; }
+.formulaire .etat.ok { color: var(--sapin); }
+.formulaire .etat.erreur { color: var(--rouge); }
+@media (max-width: 600px) { .ecrire .deux { grid-template-columns: 1fr; } .ecrire .boite { padding: 24px 20px; } }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About the studio · Toonie tales Store by tinytoonstudio_</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=20261211q"></head>
+<title>About the studio · Toonie tales Store by tinytoonstudio_</title><link rel="icon" type="image/png" href="favicon.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="stylesheet" href="assets/style.css?v=20261211r"></head>
 <body>
 <div class="coming-soon">🚧 Shop coming soon! Prices and cart are a preview only. Nothing can be purchased yet.</div>
 <div class="top-promo">🎄 Happy holidays to all our followers! Lots of love (and a few stolen cookies) from Sausage and the whole family 🐾</div>
@@ -20,9 +20,45 @@
     <p>I make short animated movies about Sausage, a dachshund who rules his house, and the family who loves him anyway. The stolen pillows, the snow he refuses, the cheese he would cross the world for: if you have a dog, you have probably lived it. 😂</p>
     <p>So many of you asked for a Sausage of your own that we opened this shop: STL files to print him at home, and some merch for everyone else.</p>
     <p><b>Liza</b></p>
-    <a class="btn btn-sombre" href="mailto:Sausage@tinytoonstudio.com">✉️ Email Liza</a></div>
+    <a class="btn btn-sombre" href="#write-to-liza">✉️ Write to Liza</a></div>
   <div class="ph" style="aspect-ratio:2720/1530"><img class="photo" src="assets/studio/liza-studio-1100.webp" srcset="assets/studio/liza-studio-640.webp 640w, assets/studio/liza-studio-1100.webp 1100w" sizes="(max-width: 900px) 92vw, 560px" width="1100" height="619" alt="Liza in her white lab coat, smiling at her desk, a Sausage sticker on her laptop" loading="lazy"></div>
 </div></section>
+<section id="write-to-liza" class="ecrire"><div class="wrap">
+  <div class="boite">
+    <span class="tag moutarde">Contact</span>
+    <h2 style="margin:12px 0 6px">Write to Liza</h2>
+    <p class="meta" style="margin-top:0">A question, a custom order idea or just a hello for Sausage? Liza reads every message.</p>
+    <form class="formulaire" id="form-liza" action="https://formspree.io/f/FORMSPREE_ID" method="POST">
+      <input type="hidden" name="_subject" value="New message from the Toonie tales Store website">
+      <div class="deux">
+        <label>Your name<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Your email<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+      </div>
+      <label>Message<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+      <label class="piege" aria-hidden="true">Leave this empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-sombre" type="submit">Send to Liza</button>
+      <p class="etat" id="form-liza-etat" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+<script>
+(function () {
+  var f = document.getElementById('form-liza'), etat = document.getElementById('form-liza-etat');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Sending…';
+    etat.className = 'etat'; etat.textContent = '';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok) { f.reset(); etat.className = 'etat ok'; etat.textContent = 'Thank you! Your message is on its way to Liza. 🐾'; }
+        else { throw new Error(res.d && res.d.errors ? res.d.errors.map(function (x) { return x.message; }).join(', ') : ''); }
+      })
+      .catch(function (err) { etat.className = 'etat erreur'; etat.textContent = 'Oops, the message could not be sent. ' + (err.message ? err.message + '. ' : '') + 'Please try again or write to Sausage@tinytoonstudio.com.'; })
+      .finally(function () { b.disabled = false; b.textContent = 'Send to Liza'; });
+  });
+})();
+</script>
 <section class="fond-sable"><div class="wrap">
   <div class="engagements">
     <div><b>🎬 Mini movies</b>New episodes every week on Instagram.</div>
