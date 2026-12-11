@@ -36,8 +36,8 @@ img { max-width: 100%; display: block; }
 header.site { background: var(--creme); border-bottom: 3px solid var(--chocolat); position: sticky; top: 0; z-index: 10; }
 header.site .wrap { display: flex; align-items: center; gap: 28px; height: 78px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.45rem; text-decoration: none; }
-.logo .pastille { width: 52px; height: 52px; border-radius: 50%; background: var(--moutarde); border: 3px solid var(--chocolat); display: grid; place-items: center; overflow: hidden; }
-.logo .pastille img { width: 46px; transform: translateY(4px); }
+.logo .pastille { width: 52px; height: 52px; border-radius: 50%; display: block; flex: none; }
+.logo .pastille img { width: 100%; height: 100%; display: block; }
 .logo small { display: block; font-family: 'Nunito'; font-size: .72rem; font-weight: 700; color: var(--texte-doux); letter-spacing: .04em; }
 nav.principale { display: flex; gap: 22px; font-weight: 800; }
 nav.principale a { text-decoration: none; padding: 6px 2px; border-bottom: 3px solid transparent; }
@@ -290,7 +290,6 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .contact .gros { font-size: 2.4rem; }
 .contact .btn { font-size: .95rem; word-break: break-all; }
 /* Images de Sausage (découpes de la planche de personnage) */
-.logo .pastille img { width: 112%; max-width: none; transform: translateY(12%); }
 .ph img.pose { width: 74%; filter: drop-shadow(0 10px 8px rgba(43,29,22,.25)); }
 .ph img.buste { width: 80%; align-self: end; filter: none; }
 .miniatures .ph img.buste, .miniatures .ph img.pose { width: 90%; }
