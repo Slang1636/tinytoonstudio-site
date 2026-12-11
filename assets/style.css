@@ -348,7 +348,7 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 /* Bandeaux d'en-tête des pages : même hauteur que celui de The Family */
 .page-titre img, .page-titre img.pose, .page-titre img.buste { width: auto; height: 170px; max-width: 40%; object-fit: contain; align-self: flex-end; margin-bottom: -30px; flex: none; }
 
-/* Formulaire « Write to Liza » (About) */
+/* Formulaire « Write to Lisa » (About) */
 .ecrire { padding-top: 0; }
 .ecrire .boite { max-width: 720px; margin: 0 auto; background: #fff; border: 3px solid var(--chocolat); border-radius: 28px; box-shadow: 10px 10px 0 var(--chocolat); padding: 30px 34px; }
 .ecrire .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
