@@ -328,8 +328,18 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 /* Bouton Instagram du hero (style perdu au commit 88cc1c4, rétabli) */
 .insta-lien { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; background: #fff; border: 3px solid var(--chocolat); border-radius: 99px; padding: 8px 8px 8px 10px; text-decoration: none; box-shadow: 0 4px 0 var(--chocolat); }
 .insta-lien:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--chocolat); }
-.insta-logo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+.insta-logo { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; padding: 2px; background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); flex: none; }
+.insta-logo img { width: 100%; height: 100%; border-radius: 50%; border: 2px solid #fff; display: block; }
 .insta-lien b { display: block; font-family: 'Fredoka'; font-size: 1.15rem; }
 .insta-lien small { display: block; color: var(--texte-doux); font-weight: 700; }
 .insta-suivre { background: var(--chocolat); color: var(--creme); border-radius: 99px; padding: 8px 18px; font-family: 'Fredoka'; font-weight: 600; }
 @media (max-width: 480px) { .insta-lien { max-width: 100%; } .insta-lien small { display: none; } }
+
+/* Photo de l'enfant dans les ronds */
+.ph img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
+/* Page The Family : photo de toute la famille */
+.tous .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 48px; align-items: center; }
+.tous figure { margin: 0; border-radius: 36px; overflow: hidden; border: 3px solid var(--chocolat); box-shadow: 10px 10px 0 var(--chocolat); }
+.tous figure img { display: block; width: 100%; height: auto; }
+.tous p { font-size: 1.1rem; max-width: 46ch; }
+@media (max-width: 900px) { .tous .wrap { grid-template-columns: 1fr; gap: 28px; } .tous figure { max-width: 460px; } }
