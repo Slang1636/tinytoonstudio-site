@@ -313,3 +313,21 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 .ph.trio img { width: auto; height: 88%; filter: drop-shadow(0 8px 6px rgba(43,29,22,.25)); }
 .ph.trio img.chien { height: 30%; margin: 0 -3%; position: relative; z-index: 1; }
 @media (max-width: 700px) { .grille.trois { grid-template-columns: 1fr; } }
+
+/* Bloc « 10K followers » de l'accueil */
+.fete .wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 48px; align-items: center; }
+.fete figure { margin: 0; border-radius: 32px; overflow: hidden; border: 3px solid var(--chocolat); box-shadow: 10px 10px 0 var(--chocolat); transform: rotate(-1.5deg); background: var(--chocolat); }
+.fete figure img { display: block; width: 100%; height: auto; aspect-ratio: 1815 / 1806; }
+.fete h2 { font-size: clamp(2rem, 4vw, 3rem); margin: 14px 0 10px; }
+.fete p { font-size: 1.1rem; max-width: 40ch; }
+.fete .chiffre { color: var(--rouge); }
+@media (max-width: 900px) { .fete .wrap { grid-template-columns: 1fr; gap: 32px; } .fete figure { max-width: 520px; margin: 0 auto; } }
+
+/* Bouton Instagram du hero (style perdu au commit 88cc1c4, rétabli) */
+.insta-lien { display: inline-flex; align-items: center; gap: 14px; margin-top: 24px; background: #fff; border: 3px solid var(--chocolat); border-radius: 99px; padding: 8px 8px 8px 10px; text-decoration: none; box-shadow: 0 4px 0 var(--chocolat); }
+.insta-lien:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--chocolat); }
+.insta-logo { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-size: 1.3rem; background: linear-gradient(45deg, #f9ce34, #ee2a7b, #6228d7); }
+.insta-lien b { display: block; font-family: 'Fredoka'; font-size: 1.15rem; }
+.insta-lien small { display: block; color: var(--texte-doux); font-weight: 700; }
+.insta-suivre { background: var(--chocolat); color: var(--creme); border-radius: 99px; padding: 8px 18px; font-family: 'Fredoka'; font-weight: 600; }
+@media (max-width: 480px) { .insta-lien { max-width: 100%; } .insta-lien small { display: none; } }
