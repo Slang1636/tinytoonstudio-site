@@ -252,7 +252,7 @@ footer.site ul + p, footer.site p + ul { margin-top: 12px; }
 .quantite.petit span { width: 30px; padding: 4px 0; }
 .recherche input { width: 100%; font: inherit; font-size: 1.2rem; padding: 16px 22px; border: 3px solid var(--chocolat); border-radius: 99px; background: #fff; box-shadow: 0 4px 0 var(--chocolat); }
 .resultats { display: grid; gap: 10px; }
-.resultat { display: grid; grid-template-columns: 110px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 2px solid var(--chocolat); border-radius: 16px; padding: 12px 16px; text-decoration: none; }
+.resultat { display: grid; grid-template-columns: 130px 1fr auto; gap: 14px; align-items: center; background: #fff; border: 2px solid var(--chocolat); border-radius: 16px; padding: 12px 16px; text-decoration: none; }
 .resultat .tag { justify-self: start; }
 .resultat .prix { font-family: 'Fredoka'; font-weight: 700; }
 .resultat:hover { background: var(--sable); }
@@ -303,7 +303,6 @@ button.btn:disabled { opacity: .55; cursor: not-allowed; transform: none; }
 @media (max-width: 900px) {
   .deux-col, .perso, .panier, .etapes { grid-template-columns: 1fr; }
   .ligne-panier { grid-template-columns: 70px 1fr auto; }
-  .ligne-panier .quantite, .ligne-panier .retirer { display: none; }
   .recap { position: static; }
   .galerie-tirages { columns: 2; }
 }
@@ -455,4 +454,34 @@ button.puce.on { color: var(--creme); }
   .fiche-stl .galerie, .fiche-stl .infos-stl { grid-column: 1; }
   .fiche-stl .achat { grid-column: 2; grid-row: 1 / span 2; }
   .fiche-stl .infos-stl { grid-row: 2; }
+}
+/* Contenu du téléchargement, juste avant le bouton d'achat */
+.contenu-zip { display: flex; gap: 10px; margin: 0 0 16px; padding: 12px 16px; background: #fff; border: 2px dashed var(--caramel); border-radius: 14px; font-size: .95rem; }
+.contenu-zip b { display: block; }
+/* Panier fonctionnel */
+.tag.stl { white-space: nowrap; }
+.quantite button, .retirer { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+.quantite button { width: 40px; padding: 8px 0; font-weight: 800; }
+.quantite.petit button { width: 34px; padding: 5px 0; }
+.quantite button:disabled { opacity: .35; cursor: default; }
+button.retirer { padding: 6px; font-weight: 800; color: var(--texte-doux); border-radius: 8px; }
+button.retirer:hover { color: var(--rouge); }
+.une-fois { white-space: nowrap; }
+.panier [hidden] { display: none; }
+.panier-vide { background: #fff; border: 3px solid var(--chocolat); border-radius: var(--rayon); padding: 30px 24px; text-align: center; }
+.panier-vide img { margin: 0 auto 10px; }
+.panier-vide p { margin: 0 0 18px; }
+.resume { display: grid; gap: 12px; }
+.resume p { margin: 0; }
+.avis-panier { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 160%); z-index: 50; display: flex; gap: 16px; align-items: center; max-width: calc(100vw - 32px); background: var(--chocolat); color: var(--creme); border-radius: 18px; padding: 14px 20px; font-weight: 700; box-shadow: var(--ombre); visibility: hidden; transition: transform .25s, visibility .25s; }
+.avis-panier.visible { transform: translate(-50%, 0); visibility: visible; }
+.avis-panier a { color: var(--moutarde); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .avis-panier { transition: none; } }
+@media (max-width: 900px) {
+  .ligne-panier { grid-template-columns: 70px 1fr auto; gap: 10px 14px; }
+  .ligne-panier > .ph { grid-row: 1 / span 2; align-self: start; }
+  .ligne-panier > div:nth-child(2) { grid-column: 2; grid-row: 1; }
+  .ligne-panier > .retirer { grid-column: 3; grid-row: 1; align-self: start; justify-self: end; }
+  .ligne-panier > .quantite, .ligne-panier > .une-fois { grid-column: 2; grid-row: 2; justify-self: start; }
+  .ligne-panier > .prix { grid-column: 3; grid-row: 2; }
 }

@@ -7,7 +7,7 @@
 <header class="site"><div class="wrap">
   <a class="logo" href="index.html"><span class="pastille"><img src="assets/sausage/avatar.webp" alt="Sausage"></span><span>Toonie tales Store<small>BY TINYTOONSTUDIO_</small></span></a>
   <nav class="principale" id="menu-principal"><a href="index.html" class="">Home</a><a href="catalogue-stl.html" class="">STL Files</a><a href="produits-derives.html" class="">Merch</a><a href="family.html" class="">The Family</a><a href="about.html" class="">About the studio</a></nav>
-  <div class="actions"><a class="icone" href="search.html" title="Search">🔍</a><a class="icone" href="account.html" title="My account">👤</a><a class="icone" href="cart.html" title="Cart">🛒<span class="badge">2</span></a></div>
+  <div class="actions"><a class="icone" href="search.html" title="Search">🔍</a><a class="icone" href="account.html" title="My account">👤</a><a class="icone" href="cart.html" title="Cart">🛒<span class="badge" hidden>0</span></a></div>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -30,14 +30,13 @@
       <div class="option"><span class="rond"></span><span><b>Express</b><small>Faster tracked delivery</small></span><b>—</b></div></div></div>
     <div class="boite"><h2>4. Payment</h2>
       <div class="paiement-vide">💳 The secure payment module will appear here when the shop opens.</div></div>
-    <button class="btn btn-primaire btn-bloc" type="button" disabled>Place order · $0.00 CAD</button>
+    <button class="btn btn-primaire btn-bloc" type="button" disabled>Place order · <span data-panier="total">$0.00 CAD</span></button>
   </form>
   <aside class="boite recap">
     <h2>Your order</h2>
-    <div class="recap-ligne"><span>Sausage the Student (STL) × 1</span><b>$0.00</b></div>
-    <div class="recap-ligne"><span>Christmas Sausage plush × 1</span><b>$0.00</b></div>
-    <div class="recap-ligne"><span>Shipping</span><span class="meta">Calculated with your address</span></div>
-    <div class="recap-ligne total"><span>Total</span><b>$0.00 CAD</b></div>
+    <div id="resume-commande" class="resume"></div>
+    <div class="recap-ligne"><span>Shipping</span><span class="meta" data-panier="livraison">Calculated with your address</span></div>
+    <div class="recap-ligne total"><span>Total</span><b data-panier="total">$0.00 CAD</b></div>
     <p class="meta" style="margin-bottom:0">By placing an order you accept our <a href="terms-of-sale.html">terms of sale</a> and <a href="license.html">license terms</a>.</p>
   </aside>
 </div>
@@ -55,4 +54,5 @@
   <div class="mentions"><span>© 2026 tinytoonstudio_ · All prices in Canadian dollars (CAD)</span><span><a href="legal-notice.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <a href="terms-of-sale.html">Terms of sale</a></span></div>
 </div></footer>
 <script src="assets/menu.js" defer></script>
+<script src="assets/panier.js" defer></script>
 </body></html>

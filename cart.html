@@ -7,7 +7,7 @@
 <header class="site"><div class="wrap">
   <a class="logo" href="index.html"><span class="pastille"><img src="assets/sausage/avatar.webp" alt="Sausage"></span><span>Toonie tales Store<small>BY TINYTOONSTUDIO_</small></span></a>
   <nav class="principale" id="menu-principal"><a href="index.html" class="">Home</a><a href="catalogue-stl.html" class="">STL Files</a><a href="produits-derives.html" class="">Merch</a><a href="family.html" class="">The Family</a><a href="about.html" class="">About the studio</a></nav>
-  <div class="actions"><a class="icone" href="search.html" title="Search">🔍</a><a class="icone" href="account.html" title="My account">👤</a><a class="icone" href="cart.html" title="Cart">🛒<span class="badge">2</span></a></div>
+  <div class="actions"><a class="icone" href="search.html" title="Search">🔍</a><a class="icone" href="account.html" title="My account">👤</a><a class="icone" href="cart.html" title="Cart">🛒<span class="badge" hidden>0</span></a></div>
   <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
 </div></header>
 
@@ -15,20 +15,17 @@
 <h1 style="margin-top:18px">Your cart</h1>
 <div class="panier">
   <div>
-    <div class="ligne-panier"><div class="ph sable"><img class="photo" src="assets/stl/sausage-the-student/poster.webp" alt="" loading="lazy"></div>
-      <div><span class="tag stl">STL file</span><h3 style="margin-top:6px"><a href="fiche-produit-stl.html">Sausage the Student</a></h3><span class="meta">Personal use license · instant download</span></div>
-      <div class="quantite petit"><span>−</span><b>1</b><span>+</span></div><b class="prix">$0.00</b><span class="retirer" title="Remove">✕</span></div>
-    <div class="ligne-panier"><div class="ph caramel"><img class="buste" src="assets/sausage/heureux.webp" alt="" loading="lazy"></div>
-      <div><span class="tag physique">Plush</span><h3 style="margin-top:6px"><a href="merch-product.html">Christmas Sausage plush</a></h3><span class="meta">Color: black &amp; tan · shipped to you</span></div>
-      <div class="quantite petit"><span>−</span><b>1</b><span>+</span></div><b class="prix">$0.00</b><span class="retirer" title="Remove">✕</span></div>
-    <p style="margin-top:20px"><a href="catalogue-stl.html">← Continue shopping</a></p>
+    <div id="lignes-panier" aria-live="polite"></div>
+    <div class="panier-vide" data-si-vide><img src="assets/sausage/triste.webp" alt="" width="150"><h2>Your cart is empty</h2><p>Sausage is judging you. Go find him a new home.</p><a class="btn btn-primaire" href="catalogue-stl.html">Browse STL files</a></div>
+    <noscript><p class="meta">Please turn on JavaScript to use the cart.</p></noscript>
+    <p style="margin-top:20px" data-si-plein hidden><a href="catalogue-stl.html">← Continue shopping</a></p>
   </div>
-  <aside class="boite recap">
+  <aside class="boite recap" data-si-plein hidden>
     <h2>Order summary</h2>
-    <div class="recap-ligne"><span>Subtotal</span><b>$0.00</b></div>
-    <div class="recap-ligne"><span>Shipping</span><span class="meta">Calculated at checkout</span></div>
+    <div class="recap-ligne"><span>Subtotal</span><b data-panier="sous-total">$0.00</b></div>
+    <div class="recap-ligne"><span>Shipping</span><span class="meta" data-panier="livraison">Calculated at checkout</span></div>
     <div class="recap-ligne"><span>Taxes</span><span class="meta">Calculated at checkout</span></div>
-    <div class="recap-ligne total"><span>Total</span><b>$0.00 CAD</b></div>
+    <div class="recap-ligne total"><span>Total</span><b data-panier="total">$0.00 CAD</b></div>
     <div class="code"><input type="text" placeholder="Promo code" disabled><span class="btn btn-secondaire" style="padding:8px 16px">Apply</span></div>
     <a class="btn btn-primaire btn-bloc" href="checkout.html">Proceed to checkout</a>
     <p class="meta" style="text-align:center;margin-bottom:0">🚧 Preview only: nothing can be purchased yet.</p>
@@ -48,4 +45,5 @@
   <div class="mentions"><span>© 2026 tinytoonstudio_ · All prices in Canadian dollars (CAD)</span><span><a href="legal-notice.html">Legal notice</a> · <a href="privacy.html">Privacy</a> · <a href="terms-of-sale.html">Terms of sale</a></span></div>
 </div></footer>
 <script src="assets/menu.js" defer></script>
+<script src="assets/panier.js" defer></script>
 </body></html>
