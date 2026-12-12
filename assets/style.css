@@ -142,7 +142,7 @@ footer.site a { text-decoration: none; }
 .filtres fieldset { border: 0; padding: 0; margin: 0; }
 .filtres legend { font-family: 'Fredoka'; font-weight: 600; font-size: 1.05rem; margin-bottom: 8px; }
 .filtres label { display: flex; gap: 8px; align-items: center; padding: 3px 0; font-weight: 600; }
-.filtres input[type=checkbox] { accent-color: var(--caramel); width: 18px; height: 18px; }
+.filtres input[type=checkbox], .filtres input[type=radio] { accent-color: var(--caramel); width: 18px; height: 18px; }
 .barre { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 12px; flex-wrap: wrap; }
 .puces { display: flex; gap: 8px; flex-wrap: wrap; }
 .puce { border: 2px solid var(--chocolat); border-radius: 99px; padding: 6px 14px; font-weight: 700; background: #fff; font-size: .9rem; }
