@@ -22,9 +22,8 @@
   <div>
     <div class="barre">
       <div class="puces" role="group" aria-label="Show"><button type="button" class="puce on" data-vue="all">All (<span id="nb-stl">1</span>)</button><button type="button" class="puce" data-vue="new">New</button><button type="button" class="puce" data-vue="free">Free</button></div>
-      <select id="tri-stl" aria-label="Sort"><option value="pop">Sort: most printed</option><option value="new">Sort: newest</option><option value="prix-asc">Sort: price, low to high</option><option value="prix-desc">Sort: price, high to low</option><option value="nom">Sort: name, A to Z</option></select>
     </div>
-    <div class="grille trois" id="grille-stl"><a class="carte" href="fiche-produit-stl.html" data-perso="sausage" data-new="0" data-pop="1400" data-date="2026-11-01" data-nom="Sausage the Student"><div style="position:relative"><div class="ph sable"><img class="photo" src="assets/stl/sausage-the-student/poster.webp" alt="Sausage lying on a stack of old books" loading="lazy"></div></div>
+    <div class="grille trois" id="grille-stl"><a class="carte" href="fiche-produit-stl.html" data-perso="sausage" data-new="0"><div style="position:relative"><div class="ph sable"><img class="photo" src="assets/stl/sausage-the-student/poster.webp" alt="Sausage lying on a stack of old books" loading="lazy"></div></div>
 <div class="infos"><span><span class="tag stl">STL · 3MF · OBJ</span></span><h3>Sausage the Student</h3><span class="meta">Full color · Scalable</span>
 <div class="ligne"><span class="prix">$0.00 <small class="cad">CAD</small></span><span class="btn btn-secondaire" style="padding:6px 14px;font-size:.9rem">Add</span></div></div></a></div>
     <p class="vide-stl" id="vide-stl" hidden></p>
@@ -49,7 +48,7 @@
   var grille = document.getElementById('grille-stl'), cartes = [].slice.call(grille.querySelectorAll('.carte'));
   var cases = [].slice.call(document.querySelectorAll('#filtres-stl input[name=perso]'));
   var puces = [].slice.call(document.querySelectorAll('.puces [data-vue]'));
-  var tri = document.getElementById('tri-stl'), vide = document.getElementById('vide-stl'), vue = 'all';
+  var vide = document.getElementById('vide-stl'), vue = 'all';
   var noms = { sausage: 'Sausage', mom: 'Mom', dad: 'Dad', kid: 'The kid' };
   function prix(c) { var p = c.querySelector('.prix'); return p ? parseFloat(p.textContent.replace(/[^0-9.]/g, '')) || 0 : 0; }
   document.getElementById('nb-stl').textContent = cartes.length;
@@ -60,14 +59,6 @@
       var ok = (!choisis.length || choisis.indexOf(c.dataset.perso) > -1) && (vue === 'all' || (vue === 'free' ? prix(c) === 0 : c.dataset[vue] === '1'));
       c.hidden = !ok; if (ok) n++;
     });
-    var t = tri.value;
-    cartes.slice().sort(function (a, b) {
-      if (t === 'new') return b.dataset.date.localeCompare(a.dataset.date);
-      if (t === 'prix-asc') return prix(a) - prix(b);
-      if (t === 'prix-desc') return prix(b) - prix(a);
-      if (t === 'nom') return a.dataset.nom.localeCompare(b.dataset.nom);
-      return b.dataset.pop - a.dataset.pop;
-    }).forEach(function (c) { grille.appendChild(c); });
     var qui = choisis.map(function (v) { return noms[v]; }).join(', ');
     var txt = vue === 'new' ? 'No new files yet' : vue === 'free' ? 'No free files yet' : 'No files yet';
     vide.textContent = txt + (qui ? ' for ' + qui : '') + '. Stay tuned, Sausage is working on it! 🐾';
@@ -75,7 +66,6 @@
   }
   cases.forEach(function (c) { c.addEventListener('change', maj); });
   puces.forEach(function (p) { p.addEventListener('click', function () { vue = p.dataset.vue; puces.forEach(function (x) { x.classList.toggle('on', x === p); }); maj(); }); });
-  tri.addEventListener('change', maj);
   maj();
 })();
 </script>
