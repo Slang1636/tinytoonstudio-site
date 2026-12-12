@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos · Toonie tales Store par tinytoonstudio_</title><link rel="icon" type="image/png" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="stylesheet" href="../assets/style.css?v=cb9004d9"><link rel="alternate" hreflang="en" href="https://tinytoonstudio.com/about.html"><link rel="alternate" hreflang="fr" href="https://tinytoonstudio.com/fr/about.html"><link rel="alternate" hreflang="x-default" href="https://tinytoonstudio.com/about.html"></head>
+<body>
+<div class="coming-soon">🚧 La boutique ouvre bientôt! Les prix et le panier sont un aperçu : aucun achat n’est possible pour l’instant.</div>
+<div class="top-promo">🎄 Joyeuses fêtes à tous nos abonnés! Plein d’amour (et quelques biscuits volés) de la part de Sausage et de toute la famille 🐾</div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><span class="pastille"><img src="../assets/sausage/avatar.webp" alt="Sausage"></span><span>Toonie tales Store<small>PAR TINYTOONSTUDIO_</small></span></a>
+  <nav class="principale" id="menu-principal"><a href="index.html" class="">Accueil</a><a href="catalogue-stl.html" class="">Fichiers STL</a><a href="produits-derives.html" class="">Produits dérivés</a><a href="family.html" class="">La famille</a><a href="about.html" class="actif">À propos</a><a class="langue" href="../about.html" lang="en" hreflang="en">English</a></nav>
+  <div class="actions"><a class="icone" href="search.html" title="Recherche">🔍</a><a class="icone" href="account.html" title="Mon compte">👤</a><a class="icone" href="cart.html" title="Panier">🛒<span class="badge" hidden>0</span></a></div>
+  <button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+</div></header>
+
+<div class="page-titre "><div class="pois" style="opacity:.4"></div><div class="wrap">
+  <div><p style="margin:0;opacity:.85">Accueil / À propos</p><h1 style="margin:.2em 0">À propos</h1><p style="margin:0;max-width:52ch">Le petit studio derrière les mini-films de Sausage.</p></div>
+  <img class="pose" src="../assets/sausage/livres.webp" alt="" width="640" height="516">
+</div></div>
+<section><div class="wrap intro-about" style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center">
+  <div><h2>Bonjour, nous sommes TinyToonStudio</h2>
+    <p>Je m’appelle Lisa. Je suis étudiante à l’université et j’ai plusieurs passions, dont la médecine et la création de courts films d’animation.</p>
+    <p>Je crée de petits films d’animation sur Sausage, un teckel qui règne sur sa maison, et sur la famille qui l’aime quand même. Les oreillers volés, la neige qu’il refuse, les gâteries pour lesquelles il ferait le tour du monde : si vous avez un chien, vous avez sûrement déjà vécu ça. 😂</p>
+    <p>Vous avez été tellement nombreux à vouloir votre propre Sausage que nous avons ouvert cette boutique : des fichiers STL pour l’imprimer à la maison, et des produits dérivés pour tous les autres.</p>
+    <p>Et voici un petit secret : chaque achat m’aide aussi à payer mes études en sciences biomédicales, ma première étape vers un programme de médecine. Sausage est d’accord, tant qu’il reste de l’argent pour ses gâteries. 🦴</p>
+    <p><b>Lisa</b></p></div>
+  <div class="ph" style="aspect-ratio:2720/1530"><img class="photo" src="../assets/studio/liza-studio-1100.webp" srcset="../assets/studio/liza-studio-640.webp 640w, ../assets/studio/liza-studio-1100.webp 1100w" sizes="(max-width: 900px) 92vw, 560px" width="1100" height="619" alt="Lisa en sarrau blanc, souriante à son bureau, un autocollant de Sausage sur son ordinateur portable" loading="lazy"></div>
+</div></section>
+<section id="write-to-liza" class="ecrire"><div class="wrap">
+  <div class="boite">
+    <span class="tag moutarde">Contact</span>
+    <h2 style="margin:12px 0 6px">Écrivez à Lisa</h2>
+    <p class="meta" style="margin-top:0">Une question, une idée de commande personnalisée ou juste un bonjour pour Sausage? Lisa lit tous les messages.</p>
+    <form class="formulaire" id="form-liza" action="https://formspree.io/f/xnpvpnwq" method="POST">
+      <input type="hidden" name="_subject" value="Nouveau message du site Toonie tales Store (version française)">
+      <div class="deux">
+        <label>Votre nom<input type="text" name="name" autocomplete="name" required maxlength="100"></label>
+        <label>Votre courriel<input type="email" name="email" autocomplete="email" required maxlength="150"></label>
+      </div>
+      <label>Message<textarea name="message" rows="6" required maxlength="4000"></textarea></label>
+      <label class="piege" aria-hidden="true">Laissez ce champ vide<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+      <button class="btn btn-sombre" type="submit">Envoyer à Lisa</button>
+      <p class="etat" id="form-liza-etat" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div></section>
+<script>
+(function () {
+  var f = document.getElementById('form-liza'), etat = document.getElementById('form-liza-etat');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Envoi en cours…';
+    etat.className = 'etat'; etat.textContent = '';
+    fetch(f.action, { method: 'POST', body: new FormData(f), headers: { 'Accept': 'application/json' } })
+      .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
+      .then(function (res) {
+        if (res.ok) { f.reset(); etat.className = 'etat ok'; etat.textContent = 'Merci! Votre message est en route vers Lisa. 🐾'; }
+        else { throw new Error(res.d && res.d.errors ? res.d.errors.map(function (x) { return x.message; }).join(', ') : ''); }
+      })
+      .catch(function (err) { etat.className = 'etat erreur'; etat.textContent = 'Oups, le message n’a pas pu être envoyé. ' + (err.message ? err.message + '. ' : '') + 'Réessayez ou écrivez à Sausage@tinytoonstudio.com.'; })
+      .finally(function () { b.disabled = false; b.textContent = 'Envoyer à Lisa'; });
+  });
+})();
+</script>
+<section class="fond-sable"><div class="wrap">
+  <div class="engagements">
+    <div><b>🎬 Des mini-films</b>De nouveaux épisodes chaque semaine sur Instagram.</div>
+    <div><b>🐾 Créé par le studio</b>Les mêmes personnages que dans les mini-films.</div>
+    <div><b>💬 De vrais humains</b>Écrivez-nous, on répond.</div>
+  </div>
+</div></section>
+<footer class="site"><div class="wrap">
+  <div class="cols">
+    <div><a class="logo" href="index.html" style="color:#fff"><span class="pastille"><img src="../assets/sausage/avatar.webp" alt="Sausage"></span><span>Toonie tales Store</span></a>
+      <p>Sausage et sa petite famille chaotique, tout droit sortis de nos mini-films : imprimez-les à la maison ou adoptez-les pour de vrai.</p></div>
+    <div><h4>Boutique</h4><ul><li><a href="catalogue-stl.html">Fichiers STL</a></li><li><a href="produits-derives.html">Produits dérivés</a></li></ul></div>
+    <div><h4>Aide</h4><ul><li><a href="license.html">Conditions de licence</a></li><li><a href="shipping-returns.html">Livraison et retours</a></li><li><a href="faq.html">FAQ</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+    <div><h4>Suivez-nous</h4>
+      <p><a href="https://www.instagram.com/tinytoonstudio_/" target="_blank" rel="noopener">📸 Instagram</a> · <a href="https://www.youtube.com/@TinyTooon.Studio" target="_blank" rel="noopener">▶️ YouTube</a></p>
+      <ul><li><a href="about.html">À propos</a></li><li><a href="family.html">Rencontrez la famille</a></li></ul></div>
+  </div>
+  <div class="mentions"><span>© 2026 tinytoonstudio_ · Tous les prix sont en dollars canadiens (CAD)</span><span><a href="legal-notice.html">Mentions légales</a> · <a href="privacy.html">Confidentialité</a> · <a href="terms-of-sale.html">Conditions de vente</a></span></div>
+</div></footer>
+<script src="../assets/menu.js?v=99e64dc0" defer></script>
+<script src="../assets/fr.js?v=5aa87e68" defer></script>
+<script src="../assets/panier.js?v=4f8f54ab" defer></script>
+</body></html>

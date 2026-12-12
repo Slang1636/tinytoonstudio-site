@@ -2,10 +2,11 @@
 (function () {
   var g = document.getElementById('galerie');
   if (!g) return;
+  var FR = document.documentElement.lang.slice(0, 2) === 'fr';
   var video = g.querySelector('video'), lien = g.querySelector('a[data-panneau=image]'), image = lien.querySelector('img'), pause = document.getElementById('pause-video');
   var boutons = [].slice.call(g.querySelectorAll('[data-vue]')), panneaux = [].slice.call(g.querySelectorAll('[data-panneau]'));
   var calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches, arret = calme;
-  function etat() { pause.textContent = video.paused ? '▶' : '❚❚'; pause.setAttribute('aria-label', video.paused ? 'Play the video' : 'Pause the video'); }
+  function etat() { pause.textContent = video.paused ? '▶' : '❚❚'; pause.setAttribute('aria-label', video.paused ? (FR ? 'Lire la vidéo' : 'Play the video') : (FR ? 'Mettre la vidéo en pause' : 'Pause the video')); }
   function lire() { var p = video.play(); if (p) p.catch(etat); }
   function montrer(b) {
     var vue = b.dataset.vue;
