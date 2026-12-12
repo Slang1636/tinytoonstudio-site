@@ -1,4 +1,4 @@
-// Fiche STL : bascule entre la vidéo 360° et les vues du modèle
+// Fiche STL : bascule entre les vues du modèle et la vidéo 360° (facultative)
 (function () {
   var g = document.getElementById('galerie');
   if (!g) return;
@@ -15,10 +15,12 @@
       var on = x === b || (x.dataset.vue === vue && vue !== 'image');
       x.classList.toggle('on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
+    if (!video) return;
     pause.hidden = vue !== 'video';
     if (vue === 'video' && !arret) lire(); else video.pause();
   }
   boutons.forEach(function (b) { b.addEventListener('click', function () { montrer(b); }); });
+  if (!video) return;
   pause.addEventListener('click', function () { arret = !video.paused; if (arret) video.pause(); else lire(); });
   video.addEventListener('play', etat); video.addEventListener('pause', etat);
   if (!calme) lire();

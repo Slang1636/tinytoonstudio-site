@@ -425,14 +425,14 @@ button.puce.on { color: var(--creme); }
 /* Miniatures : vidéo en grand, puis chaque vue en couleur à côté de la même vue sans couleur */
 #galerie { grid-template-columns: 150px 1fr; }
 #galerie .miniatures { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row dense; gap: 10px; align-content: start; }
-#galerie .film { grid-column: 1 / -1; }
 #galerie .miniatures [data-vue=image] { grid-column: 1; }
 #galerie .miniatures .brut { grid-column: 2; }
+#galerie .miniatures .film { grid-column: 1 / -1; }
 @media (max-width: 600px) {
   #galerie { grid-template-columns: 1fr; }
   #galerie .miniatures { grid-template-columns: repeat(5, 1fr); grid-auto-flow: row; gap: 8px; order: 2; }
-  #galerie .film { grid-column: span 2; grid-row: span 2; }
   #galerie .miniatures [data-vue=image], #galerie .miniatures .brut { grid-column: auto; }
+  #galerie .miniatures .film { grid-column: span 2; grid-row: span 2; }
 }
 /* Photo : un clic ouvre la version pleine résolution dans un nouvel onglet */
 .visionneuse .agrandir { cursor: zoom-in; text-decoration: none; }
