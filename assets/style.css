@@ -118,7 +118,7 @@ section { padding: 72px 0; }
 .insta-grille .ph { border-radius: 12px; }
 
 /* Engagements */
-.engagements { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.engagements { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
 .engagements div { background: #fff; border: 2px dashed var(--caramel); border-radius: 18px; padding: 18px; }
 .engagements b { display: block; font-family: 'Fredoka'; font-size: 1.05rem; }
 
@@ -206,7 +206,7 @@ select { font: inherit; border: 2px solid var(--chocolat); border-radius: 99px; 
 
 @media (max-width: 900px) {
   .hero .wrap, .fiche, .catalogue, .univers, .vedette, .planche, .sommaire { grid-template-columns: 1fr; }
-  .grille, .famille, .engagements, .nuancier { grid-template-columns: repeat(2, 1fr); }
+  .grille, .famille, .nuancier { grid-template-columns: repeat(2, 1fr); }
   .insta-grille { grid-template-columns: repeat(3, 1fr); }
   nav.principale { display: none; }
   footer.site .cols { grid-template-columns: 1fr 1fr; }
