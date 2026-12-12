@@ -30,7 +30,7 @@
   }
   function retirer(id) { ecrire(lire().filter(function (a) { return a.id !== id; })); }
   function cents(a) { return Math.round((a.prix || 0) * 100) * a.q; }
-  function argent(c) { return '$' + (c / 100).toFixed(2); }
+  function argent(c) { return '$' + (c / 100).toFixed(2) + ' CAD'; }
   function total(t) { return t.reduce(function (s, a) { return s + cents(a); }, 0); }
 
   // ---- Petits outils ----
@@ -149,7 +149,7 @@
     }
     [].forEach.call(document.querySelectorAll('[data-si-vide]'), function (e) { e.hidden = !!t.length; });
     [].forEach.call(document.querySelectorAll('[data-si-plein]'), function (e) { e.hidden = !t.length; });
-    mettre('sous-total', tot); mettre('total', tot + ' CAD');
+    mettre('sous-total', tot); mettre('total', tot);
     mettre('livraison', colis ? 'Calculated at checkout' : 'Free, digital download');
   }
   window.addEventListener('storage', function (e) { if (e.key === CLE || e.key === null) afficher(); });
