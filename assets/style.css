@@ -485,3 +485,5 @@ button.retirer:hover { color: var(--rouge); }
   .ligne-panier > .quantite, .ligne-panier > .une-fois { grid-column: 2; grid-row: 2; justify-self: start; }
   .ligne-panier > .prix { grid-column: 3; grid-row: 2; }
 }
+/* Bandeaux : le buste reste posé sur la ligne du bas, même sur mobile */
+.page-titre img.buste { object-position: 50% 100%; }
